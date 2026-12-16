@@ -1,3 +1,6 @@
+## 1.2.6 2026-12-16
+* Enrich loans through the consortium batch item search instead of the `expandAll=true` instance search. (MCBFF-236)
+
 ## 1.2.5 2026-11-17
 * Update `folio-spring-support` to 10.0.1 (MCBFF-219)
 
