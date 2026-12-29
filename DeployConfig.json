@@ -67,7 +67,7 @@
       {
         "name": "SECURE_TENANT_ID",
         "value": null,
-        "description": "ID of the secure tenant in a consortia-enabled environment.",
+        "description": "ID of the secure tenant in a consortia-enabled environment. Set it only when the secure requests feature is enabled; leave unset otherwise",
         "type": "FUNCTIONAL",
         "essential": false
       },
