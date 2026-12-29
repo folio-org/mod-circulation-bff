@@ -1,4 +1,5 @@
 ## 1.3.0-SNAPSHOT In progress
+* Support in-house use check-ins (MCBFF-231)
 * Add DeployConfig.json (ADR-0013 Configuration Management) (MCBFF-201)
 * Resolve instance for batch details endpoint (MCBFF-186)
 * Populate staff slip material type and loan type with names instead of IDs (MCBFF-195)
