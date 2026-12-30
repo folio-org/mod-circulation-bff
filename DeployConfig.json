@@ -1,0 +1,83 @@
+{
+  "_disclaimer": "Default values are calibrated against the bugfest reference baseline of 3 standalone tenants and 11 consortia tenants. See ADR-0013 (Module configuration management) for the governance model behind this file.",
+  "description": "mod-circulation-bff configuration template",
+  "moduleDefaults": {
+    "resources": [
+      {
+        "name": "cpu",
+        "value": "64",
+        "description": "CPU request/limit for the mod-circulation-bff container"
+      }
+    ],
+    "deployment": {
+      "isHaSupported": true,
+      "description": "mod-circulation-bff is a stateless backend-for-frontend module (no database, no Kafka) and can be scaled horizontally."
+    },
+    "kong": {
+      "timeouts": {
+        "connect": "60s",
+        "send": "60s",
+        "read": "60s"
+      },
+      "description": "Default Kong proxy timeouts are sufficient for mod-circulation-bff API requests."
+    },
+    "EnvVars": [
+      {
+        "name": "JAVA_OPTIONS",
+        "value": "-XX:MaxRAMPercentage=66.0",
+        "description": "Additional JVM options applied to the mod-circulation-bff process.",
+        "type": "CONFIG",
+        "essential": false
+      },
+      {
+        "name": "ENV",
+        "value": "folio",
+        "description": "Logical name of the deployment, must be unique across all environments using the same shared Kafka/Elasticsearch clusters. Allowed symbols: a-z (any case), 0-9, '-', '_'.",
+        "type": "CONFIG",
+        "essential": false
+      },
+      {
+        "name": "OKAPI_URL",
+        "value": null,
+        "description": "Okapi base URL used to log in the system user.",
+        "type": "CONFIG",
+        "essential": true
+      },
+      {
+        "name": "SYSTEM_USER_ENABLED",
+        "value": true,
+        "description": "Defines if the system user must be created at tenant initialization.",
+        "type": "FUNCTIONAL",
+        "essential": false
+      },
+      {
+        "name": "SYSTEM_USER_NAME",
+        "value": "mod-circulation-bff",
+        "description": "Username of the mod-circulation-bff system user.",
+        "type": "FUNCTIONAL",
+        "essential": false
+      },
+      {
+        "name": "SYSTEM_USER_PASSWORD",
+        "value": null,
+        "description": "Password of the mod-circulation-bff system user.",
+        "type": "FUNCTIONAL",
+        "essential": true
+      },
+      {
+        "name": "SECURE_TENANT_ID",
+        "value": null,
+        "description": "ID of the secure tenant in a consortia-enabled environment. Set it only when the secure requests feature is enabled; leave unset otherwise",
+        "type": "FUNCTIONAL",
+        "essential": false
+      },
+      {
+        "name": "BATCH_REQUEST_DETAILS_QUERY_IDS_COUNT",
+        "value": "20",
+        "description": "Number of request IDs included in one batch request details collection query.",
+        "type": "FUNCTIONAL",
+        "essential": false
+      }
+    ]
+  }
+}
